@@ -140,8 +140,6 @@ def make_quiz(lecture: int) -> str:
     """
     if lecture < 1:
         return "講義回は1以上の整数で指定してください。"
-    if lecture > 14:
-        return "講義回は13以下の整数で指定してください。"
 
     terms = [term for term in load_glossary() if term["lecture"] == lecture]
     if not terms:
@@ -167,11 +165,9 @@ def ice_break(character: str = "ハートマン軍曹", topic: str | None = None
     character = character.strip()
     if not character:
         return "アイスブレイクを作るため、キャラクター設定を指定してください。"
-    if not topic:
-        return "アイスブレイクを作るため、人間以外の動物を指定してください。"
-    # topic = (topic or "").strip() or random.choice(
-    #     ("猫", "ペンギン", "イルカ", "ミツバチ", "カメ")
-    # )
+    topic = (topic or "").strip() or random.choice(
+        ("猫", "ペンギン", "イルカ", "ミツバチ", "カメ")
+    )
 
     return (
         "次のキャラクター設定と題材を使い、会話の冒頭に自然に添えられる、"
